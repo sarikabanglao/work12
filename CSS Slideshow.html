@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<title>MK Promotion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    /* --- พื้นฐาน & Layout --- */
+    body {
+        font-family: 'Kanit', sans-serif;
+        background-color: #f8f9fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .main-container {
+        max-width: 800px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .title {
+        font-weight: 600;
+        font-size: 2.5rem;
+        color: #d9202c; /* MK Red Color */
+        margin-bottom: 1.5rem;
+    }
+
+    /* --- ตัวสไลด์โชว์ --- */
+    .slideshow-container {
+        position: relative;
+        margin: auto;
+        border-radius: 12px;
+        overflow: hidden; /* สำคัญมากสำหรับขอบมน */
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ซ่อนรูปทั้งหมดไว้ก่อน */
+    .mySlides {
+        display: none;
+    }
+
+    .mySlides img {
+        vertical-align: middle; /* แก้ไขช่องว่างใต้ภาพ */
+        width: 100%;
+    }
+
+    /* --- แอนิเมชัน (Fade) --- */
+    .fade {
+        animation-name: fade;
+        animation-duration: 1.5s;
+    }
+
+    @keyframes fade {
+        from {opacity: .4} 
+        to {opacity: 1}
+    }
+
+    /* --- ปุ่มลูกศร Prev/Next --- */
+    .prev, .next {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        width: auto;
+        padding: 16px;
+        margin-top: -22px;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.3s ease;
+        border-radius: 0 3px 3px 0;
+        user-select: none;
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .next {
+        right: 0;
+        border-radius: 3px 0 0 3px;
+    }
+
+    .prev:hover, .next:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    /* --- ปุ่มกลม (Dots) --- */
+    .dots-container {
+        text-align: center;
+        padding-top: 20px;
+    }
+
+    .dot {
+        cursor: pointer;
+        height: 15px;
+        width: 15px;
+        margin: 0 4px;
+        background-color: #bbb;
+        border-radius: 50%;
+        display: inline-block;
+        transition: background-color 0.3s ease;
+    }
+
+    .active, .dot:hover {
+        background-color: #717171;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+    <h2 class="title">โปรโมชันพิเศษ</h2>
+
+    <div class="slideshow-container">
+        
+        <div class="mySlides fade">
+            <img src="https://www.mkrestaurant.com/public/uploads/promotion/images/0a7df0f67804010d429d8f0a3a3e99d2.jpg">
+        </div>
+        <div class="mySlides fade">
+            <img src="https://mkrestaurant.com/public/uploads/promotion/images/e27af9558065032dc47d723d72830e2a.jpg">
+        </div>
+        <div class="mySlides fade">
+            <img src="https://www.mkrestaurant.com/public/uploads/promotion/images/9cebf853b8625896eec2af34ba62c8aa.jpg">
+        </div>
+        <div class="mySlides fade">
+            <img src="https://www.mkrestaurant.com/public/uploads/promotion/images/76ca1633c502fe2044bac49f20cb0946.jpg">
+        </div>
+        <div class="mySlides fade">
+            <img src="https://www.mkrestaurant.com/public/uploads/promotion/images/02ebb627539be44bc43182a2159a1d9f.jpg">
+        </div>
+        
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    </div>
+    
+    <div class="dots-container">
+        <span class="dot" onclick="currentSlide(1)"></span> 
+        <span class="dot" onclick="currentSlide(2)"></span> 
+        <span class="dot" onclick="currentSlide(3)"></span> 
+        <span class="dot" onclick="currentSlide(4)"></span> 
+        <span class="dot" onclick="currentSlide(5)"></span> 
+    </div>
+</div>
+
+<script>
+    let slideIndex = 1;
+    let autoSlideTimer; // ตัวแปรสำหรับเก็บ timer
+
+    showSlides(slideIndex);
+    startAutoSlide(); // เริ่มการทำงานอัตโนมัติ
+
+    // ฟังก์ชันสำหรับควบคุมปุ่ม Next/previous
+    function plusSlides(n) {
+        showSlides(slideIndex += n);
+        resetAutoSlide(); // รีเซ็ต timer เมื่อผู้ใช้กด
+    }
+
+    // ฟังก์ชันสำหรับควบคุมปุ่มกลม
+    function currentSlide(n) {
+        showSlides(slideIndex = n);
+        resetAutoSlide(); // รีเซ็ต timer เมื่อผู้ใช้กด
+    }
+
+    // ฟังก์ชันหลักในการแสดงสไลด์
+    function showSlides(n) {
+        let i;
+        let slides = document.getElementsByClassName("mySlides");
+        let dots = document.getElementsByClassName("dot");
+
+        if (n > slides.length) {slideIndex = 1}    
+        if (n < 1) {slideIndex = slides.length}
+
+        // ซ่อนสไลด์ทั้งหมด
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";  
+        }
+
+        // เอากคลาส "active" ออกจากปุ่มกลมทั้งหมด
+        for (i = 0; i < dots.length; i++) {
+            dots[i].className = dots[i].className.replace(" active", "");
+        }
+
+        // แสดงสไลด์และปุ่มกลมที่เลือก
+        slides[slideIndex-1].style.display = "block";  
+        dots[slideIndex-1].className += " active";
+    }
+    
+    // ฟังก์ชันสำหรับเลื่อนอัตโนมัติ
+    function startAutoSlide() {
+        autoSlideTimer = setInterval(function() {
+            plusSlides(1);
+        }, 3000); // เปลี่ยนรูปทุก 4 วินาที
+    }
+
+    function resetAutoSlide() {
+        clearInterval(autoSlideTimer); // หยุด timer เก่า
+        startAutoSlide(); // เริ่ม timer ใหม่
+    }
+</script>
+
+</body>
+</html>
